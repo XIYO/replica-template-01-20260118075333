@@ -7,8 +7,8 @@ const siteUrl = `https://${siteConfig.subdomain}.xiyo.dev`
 export default defineConfig({
   title: siteConfig.title,
   description: siteConfig.description,
-  lang: siteConfig.locale,
   lastUpdated: siteConfig.lastUpdated,
+  lang: 'ko-KR',
 
   sitemap: {
     hostname: siteUrl
@@ -25,35 +25,44 @@ export default defineConfig({
   ],
 
   themeConfig: {
+    sidebar: [
+        {
+            "text": "프롬프트 엔지니어링 기초",
+            "items": [
+                {
+                    "text": "프롬프트의 기본 구성 요소",
+                    "link": "/fundamentals/introduction-to-prompts"
+                },
+                {
+                    "text": "페르소나 설정 및 역할 부여",
+                    "link": "/fundamentals/persona-design"
+                },
+                {
+                    "text": "구분자를 활용한 문맥 분리",
+                    "link": "/fundamentals/delimiter-strategies"
+                }
+            ]
+        },
+        {
+            "text": "고급 프롬프트 기법",
+            "items": [
+                {
+                    "text": "퓨샷(Few-shot) 학습 활용",
+                    "link": "/advanced-strategies/few-shot-prompting"
+                },
+                {
+                    "text": "생각의 사슬(CoT) 추론",
+                    "link": "/advanced-strategies/chain-of-thought"
+                },
+                {
+                    "text": "환각 현상 방지 및 사실 검증",
+                    "link": "/advanced-strategies/hallucination-prevention"
+                }
+            ]
+        }
+    ],
     socialLinks: [
       { icon: 'github', link: `https://github.com/${siteConfig.githubRepo}` }
-    ],
-
-    sidebar: [
-          {
-                text: "개요",
-                items: [
-                      { text: "AI 에이전트란?", link: "/overview/what-is-ai-agent" },
-                      { text: "AI 에이전트의 발전 역사", link: "/overview/evolution-history" },
-                      { text: "현재 기술 수준", link: "/overview/current-state" }
-                ]
-          },
-          {
-                text: "핵심 기술",
-                items: [
-                      { text: "LLM 기반 에이전트", link: "/core-technologies/llm-based-agent" },
-                      { text: "멀티모달 에이전트", link: "/core-technologies/multimodal-agent" },
-                      { text: "자율 에이전트 아키텍처", link: "/core-technologies/autonomous-agent" }
-                ]
-          },
-          {
-                text: "미래 전망",
-                items: [
-                      { text: "기술 발전 방향", link: "/future-outlook/technology-trends" },
-                      { text: "산업별 영향", link: "/future-outlook/industry-impact" },
-                      { text: "윤리적 고려사항", link: "/future-outlook/ethical-considerations" }
-                ]
-          }
     ]
   }
 })
